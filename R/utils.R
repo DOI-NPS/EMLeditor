@@ -118,72 +118,46 @@ globalVariables(c("UnitCode",
 #' .set_version(eml_object)
 #' }
 
-.set_version <- function(eml_object) {
-  # get current EMLeditor package version:
+.set_version2 <- function(eml_object) {
   current_vers <- as.character(utils::packageVersion("EMLeditor"))
 
-  # set up additionalMetadata elements for EMLeditor:
   eml_ed <- list(
     metadata = list(
-      emlEditor =
-        list(
-          app = "EMLeditor",
-          release = current_vers
-        )
+      emlEditor = list(app = "EMLeditor",
+                       release = current_vers)
     ),
     id = "emlEditor"
   )
 
-  # access additionalMetadata elements:
-  add_meta <- EML::eml_get(eml_object, "additionalMetadata")
+  add_meta <- eml_object$additionalMetadata
+  add_meta[["@context"]] <- NULL
 
-  # if no additionalMetadata, add in EMLeditor and current version:
-  if (sum(names(add_meta) != "@context") == 0) {
-    eml_object$additionalMetadata <- eml_ed
+  # none present: add EMLeditor
+  if (length(add_meta) == 0) {
+    eml_object$additionalMetadata <- list(eml_ed)
+    return(eml_object)
   }
 
-  # if there are existing additionalMetadata elements:
-  if (sum(names(add_meta) != "@context") > 0) {
-    my_list <- NULL
-    # ditch the '@context' list from the goeCoverage:
-    for (i in seq_along(names(add_meta))) {
-      if (!names(add_meta)[i] == "@context" && !names(add_meta)[i] == "id") {
-        my_list <- append(my_list, add_meta[i])
-      }
-    }
-  }
-  x <- length(my_list)
+  # a single block is a named list, not a list of blocks: wrap it
+  if (!is.null(names(add_meta))) add_meta <- list(add_meta)
 
-  # does it include EMLeditor?
-  app <- NULL
-  for (i in seq_along(add_meta)) {
-    if (suppressWarnings(stringr::str_detect(add_meta[i], "EMLeditor"))) {
-      app <- "EMLeditor"
-      version <-
-        eml_object[["additionalMetadata"]][[i]][["metadata"]][[
-          "emlEditor"]][["release"]]
-     # if version is current, do nothing.
-      if (version == current_vers) {
-        return(eml_object)
-      }
-      # if version is not current, update it.
-      else {
-        eml_object[["additionalMetadata"]][[i]][["metadata"]][[
-          "emlEditor"]][["release"]] <- current_vers
-      }
+  is_ed <- vapply(add_meta,
+                  function(x) !is.null(x[["metadata"]][["emlEditor"]]),
+                  logical(1))
+
+  if (any(is_ed)) {
+    i <- which(is_ed)[1]
+    if (isTRUE(add_meta[[i]][["metadata"]][["emlEditor"]][["release"]] ==
+               current_vers)) {
+      return(eml_object)   # already current
     }
+    add_meta[[i]][["metadata"]][["emlEditor"]][["release"]] <- current_vers
+  } else {
+    add_meta[[length(add_meta) + 1]] <- eml_ed
   }
-  # if no info on EMLeditor, add EMLeditor to additionalMetadata
-  if (is.null(app)) {
-    if (x == 1) {
-      eml_object$additionalMetadata <- list(eml_ed,
-                                            eml_object$additionalMetadata)
-    }
-    if (x > 1) {
-      eml_object$additionalMetadata[[x + 1]] <- eml_ed
-    }
-  }
-return(eml_object)
+
+  eml_object$additionalMetadata <- add_meta
+  eml_object
 }
 
 
