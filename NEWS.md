@@ -1,3 +1,9 @@
+# EMLeditor v1.4.0
+## 2026-12-17
+  * update `.set_version()` to handle edge-case bugs
+  * update DESCRIPTION to require NPSdatastore >= 1.0.0 to account for DataStore 4.5 API updates
+  * attempt to fix `set_protocol()`. Added @details to documentation describing why it can't be fixed now and what is required to do so
+
 # EMLeditor v1.3.1 
 ## 2026-11-10
   * Updates for breezeml compatibility. Should not affect EMLeditor user experience.
