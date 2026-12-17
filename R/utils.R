@@ -118,7 +118,7 @@ globalVariables(c("UnitCode",
 #' .set_version(eml_object)
 #' }
 
-.set_version2 <- function(eml_object) {
+.set_version <- function(eml_object) {
   current_vers <- as.character(utils::packageVersion("EMLeditor"))
 
   eml_ed <- list(

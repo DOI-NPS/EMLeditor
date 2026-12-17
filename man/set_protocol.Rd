@@ -24,7 +24,10 @@ eml_object
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 This function is currently under development. If you use it, it will break your EML.  You've been warned.
 
-set_protocol adds a metadata link to the protocol under which the data being described were collected. It automatically inserts a link to the DataStore landing page for the protocol as well as the protocol title and creator.
+\code{set_protocol()} adds a metadata link to the protocol under which the data being described were collected. It automatically inserts a link to the DataStore landing page for the protocol as well as the protocol title and creator.
+
+@details
+Currently, \code{set_protocol()} adds information about a protocol on DataStore to eml/protocol. However eml can have only one child element, either dataset or protocol, not both. Information about the protocol under which the data were collected should be put in eml/dataset/methods/methodStep/protocol. However, DataStore will likely extract that directly into the methods section, which could be undesirable. This function should not be used until DataStore is updated to accommodate protocol links in the methods section.
 }
 \details{
 Because protocols can be published to DataStore using a number of different reference types, set_protocol does not check to make sure you are actually supplying a the reference ID for a protocol (or the correct protocol).

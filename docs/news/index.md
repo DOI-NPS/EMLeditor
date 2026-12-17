@@ -1,5 +1,17 @@
 # Changelog
 
+## EMLeditor v1.4.0
+
+### 2026-12-17
+
+- update `.set_version()` to handle edge-case bugs
+- update DESCRIPTION to require NPSdatastore \>= 1.0.0 to account for
+  DataStore 4.5 API updates
+- attempt to fix
+  [`set_protocol()`](https://doi-nps.github.io/EMLeditor/reference/set_protocol.md).
+  Added [@details](https://github.com/details) to documentation
+  describing why it can’t be fixed now and what is required to do so
+
 ## EMLeditor v1.3.1
 
 ### 2026-11-10
@@ -152,7 +164,7 @@
 ### 2025-03-10
 
 - refactor upload_data_package to not depend on
-  [`DPchecker::load_metadata`](https://doi-nps.github.io/DPchecker/reference/load_metadata.html)
+  [`DPchecker::load_metadata`](https://rdrr.io/pkg/DPchecker/man/load_metadata.html)
   \## 2025-03-10
 - Updated license to OSI-approved “Zero-Clause BSD” in support of JOSS
   submission.
@@ -677,7 +689,7 @@ Added `check_eml()` function.
 #### Major changes
 
 `check_eml()` function is a wrapper that calls
-[`DPchecker::run_congruence_checks()`](https://doi-nps.github.io/DPchecker/reference/run_congruence_checks.html)
+[`DPchecker::run_congruence_checks()`](https://rdrr.io/pkg/DPchecker/man/run_congruence_checks.html)
 with `check_metadata-only = TRUE`. To run all the metadata-specific
 tests that will be run during a congruence test.
 
