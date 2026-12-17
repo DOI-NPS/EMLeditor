@@ -1,4 +1,14 @@
-# EMLeditor v1.3.1 (development version)
+# EMLeditor v1.4.0
+## 2026-12-17
+  * update `.set_version()` to handle edge-case bugs
+  * update DESCRIPTION to require NPSdatastore >= 1.0.0 to account for DataStore 4.5 API updates
+  * attempt to fix `set_protocol()`. Added @details to documentation describing why it can't be fixed now and what is required to do so
+
+# EMLeditor v1.3.1 
+## 2026-11-10
+  * Updates for breezeml compatibility. Should not affect EMLeditor user experience.
+
+# EMLeditor v1.3.0 ("Angel's Landing")  
 ## 2026-10-28
   * add `.upload_package_files` helper function, which wraps NPSdatastore::upload_files_to_reference and escapes 32 mb file size upload ceiling.
   * update `upload_data_package` to use `upload_package_files` (no longer subject to 32Mb file size ceiling) and be compatible with breezeml
@@ -6,7 +16,6 @@
 ## 2026-10-27
   * Bug fix for `set_int_rights` when force == TRUE (again?)
 
-# EMLeditor v1.3.0 ("Angel's Landing")
 ## 2026-10-15
   * Bug fix for `set_doi` that was setting data table URLs to irmadev
 ## 2026-10-06
