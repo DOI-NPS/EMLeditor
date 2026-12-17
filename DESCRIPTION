@@ -45,7 +45,7 @@ Imports:
     rlang,
     ISOcodes,
     sf,
-    NPSdatastore
+    NPSdatastore (>= 1.0.0)
 Suggests:
     stargazer,
     knitr,
